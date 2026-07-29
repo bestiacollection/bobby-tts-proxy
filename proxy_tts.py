@@ -32,7 +32,7 @@ def tts():
 
     async def generar():
         buf = io.BytesIO()
-        communicate = edge_tts.Communicate(text, voice, rate="-8%", pitch="-15Hz")
+        communicate = edge_tts.Communicate(text, voice, rate="-15%", pitch="-25Hz")
         async for chunk in communicate.stream():
             if chunk["type"] == "audio":
                 buf.write(chunk["data"])
