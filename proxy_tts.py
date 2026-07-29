@@ -15,6 +15,7 @@ app = Flask(__name__)
 VOCES = {
     "onyx":  "es-ES-AlvaroNeural",   # voz masculina española, grave
     "grave": "es-MX-JorgeNeural",    # alternativa, acento mexicano
+    "bobbyspen": "es-US-AlonsoNeural",    # alternativa, acento hispanoamericano
 }
 
 @app.route("/", methods=["GET"])
@@ -32,7 +33,7 @@ def tts():
 
     async def generar():
         buf = io.BytesIO()
-        communicate = edge_tts.Communicate(text, voice, rate="-15%", pitch="-25Hz")
+        communicate = edge_tts.Communicate(text, voice, rate="-15%", pitch="-22Hz")
         async for chunk in communicate.stream():
             if chunk["type"] == "audio":
                 buf.write(chunk["data"])
