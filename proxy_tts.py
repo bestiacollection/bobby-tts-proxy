@@ -28,12 +28,19 @@ def tts():
     text = (data.get("text") or "")[:900]
     voice = VOCES.get(data.get("voice"), "es-ES-AlvaroNeural")
 
+    # Velocidad opcional (1.0 = la habitual de Bobby, que es un -10%).
+    try:
+        speed = min(2.0, max(0.5, float(data.get("speed", 1.0))))
+    except (TypeError, ValueError):
+        speed = 1.0
+    rate = f"{round((0.9 * speed - 1) * 100):+d}%"
+
     if not text:
         return jsonify({"error": "sin texto"}), 400
 
     async def generar():
         buf = io.BytesIO()
-        communicate = edge_tts.Communicate(text, voice, rate="-10%", pitch="-20Hz")
+        communicate = edge_tts.Communicate(text, voice, rate=rate, pitch="-20Hz")
         async for chunk in communicate.stream():
             if chunk["type"] == "audio":
                 buf.write(chunk["data"])
